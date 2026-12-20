@@ -20,6 +20,7 @@
 <p>Phytoplankton are microscopic ocean plants. They produce about half of the oxygen we breathe and feed almost all sea life. These projects ask how they respond to heat, to the physics of the ocean and to a changing climate.</p>
 
 <h3>Marine heat waves and phytoplankton</h3>
+<figure class="illus"><img src="assets/illustrations/heatwaves.svg" alt="Illustration: satellites watch a marine heat wave and the plankton beneath it" loading="lazy"></figure>
 <div class="plain"><strong>In plain words</strong>Ocean heat waves are becoming more frequent. We used satellite data to check whether the longest and strongest ones harm phytoplankton. Surprisingly, the overall effect was small, and it differed from region to region, depending on what caused the heat wave in the first place.</div>
 <details><summary>For scientists</summary>
 <p>We classified marine heat waves by their attributes (duration, intensity) and against different climatological baselines, to account for possible adaptation of phytoplankton. Using remotely sensed chlorophyll, the most extreme, long-lasting and intense events had only marginal effects on total chlorophyll, with contrasting regional responses. We attribute these to the generating mechanisms: front dynamics, mixed-layer shoaling and eddies.</p>
@@ -27,6 +28,7 @@
 </details>
 
 <h3>What drives phytoplankton in the Atlantic?</h3>
+<figure class="illus"><img src="assets/illustrations/atlantic_drivers.svg" alt="Illustration: physical drivers feed an AI model that forecasts plankton and explains which driver matters most" loading="lazy"></figure>
 <div class="plain"><strong>In plain words</strong>Many things affect ocean plants: temperature, saltiness, currents and wind. AI can forecast plankton well, but it rarely explains why. I use &ldquo;explainable AI&rdquo; to open the black box and show which factors matter most, in which season and in which part of the Atlantic.</div>
 <details><summary>For scientists</summary>
 <p>PCA on remotely sensed physical variables identified sea surface salinity, absolute dynamic topography and sea surface temperature as the dominant modes of variability; clustering partitioned the basin into dynamically distinct regions. A Transformer encoder predicting chlorophyll-a in three regions outperformed climatological baselines, especially in temperate and tropical areas. SHAP analysis showed dynamic topography and salinity dominating in summer, with temperature and wind stress more important in transition seasons.</p>
@@ -34,19 +36,23 @@
 </details>
 
 <h3>Correcting climate projections with quantile CNNs <span class="tag status">Ongoing</span></h3>
+<figure class="illus"><img src="assets/illustrations/qcnn.svg" alt="Illustration: a quantile CNN corrects climate projections using satellite data and gives a range of likely values" loading="lazy"></figure>
 <div class="plain"><strong>In plain words</strong>Climate models are our best guide to the future ocean, but they carry systematic errors: they may run a little too warm in one place, or produce too much plankton in another. I am training an AI model that learns these errors by comparing past model runs with satellite observations, then corrects future projections. Instead of one number, it gives a range of likely values, so users can see how certain each projection is.</div>
 <details><summary>For scientists</summary>
 <p>A quantile convolutional neural network (QCNN) for probabilistic spatial bias correction of CMIP6 NEMO projections (CNRM-CM6-1-HR and GFDL-ESM4 forcing) of sea surface temperature and surface chlorophyll-a. Training targets are CMEMS L4 satellite products (1998&ndash;2014); corrected projections cover 2015&ndash;2070 under SSP1-2.6 and SSP3-7.0. The framework is evaluated in ten Atlantic case-study regions from the Mission Atlantic project, grouped into open-ocean, upwelling and shelf-sea regimes, and interpreted with SHAP and Sobol sensitivity analysis. Manuscript in preparation.</p>
+<figure class="arch"><img src="assets/architectures/qcnn.png" alt="QCNN architecture: stacked convolution layers with dropout, batch normalisation and ReLU, trained with a pinball (quantile) loss" loading="lazy"><figcaption>QCNN architecture: N convolution blocks (3&times;3 kernels, dropout, batch normalisation, ReLU) and a final layer, trained with the pinball loss to predict multiple quantiles.</figcaption></figure>
 </details>
 
 <h2 id="emulators">2. Emulators</h2>
 <p>Detailed ocean models can take days or weeks on a supercomputer. An emulator is an AI model that learns to imitate one, giving similar answers in seconds. That makes it possible to test many more scenarios and to ask which processes matter most.</p>
 
 <h3>AI emulators of the ocean's carbon pump <span class="tag status">Ongoing</span></h3>
+<figure class="illus"><img src="assets/illustrations/carbon_pump.svg" alt="Illustration: plankton carry carbon to the deep sea; an AI emulator links this to a fish model" loading="lazy"></figure>
 <div class="plain"><strong>In plain words</strong>The ocean absorbs a large share of the carbon dioxide we emit, partly because plankton carry carbon down into the deep sea when they die and sink. Simulating this &ldquo;biological carbon pump&rdquo; is slow and expensive. I am building AI models that imitate these simulations far faster, so scientists can explore many more climate scenarios.</div>
 <details><summary>For scientists</summary><p>Graph neural network and Transformer-based emulators of biogeochemical model output for carbon export by the biological carbon pump. Manuscript in preparation for <em>Geoscientific Model Development</em>.</p></details>
 
 <h3>A neural emulator for the Black Sea</h3>
+<figure class="illus"><img src="assets/illustrations/blacksea.svg" alt="Illustration: a neural emulator learns from a slow ecosystem model to forecast plankton and nutrients" loading="lazy"></figure>
 <div class="plain"><strong>In plain words</strong>Together with colleagues, we built a fast AI copy of a Black Sea ecosystem model. It forecasts plankton and nutrients better than standard methods, and reveals what controls them: sunlight matters most in the short term, nutrients in the longer term. It could become an early warning tool for changes in the ecosystem.</div>
 <details><summary>For scientists</summary>
 <p>A spatio-temporal U-Net emulator trained on 1950&ndash;2014 model simulations forecast chlorophyll and nutrients (nitrate, ammonium, phosphate), improving on baselines by about 41% for chlorophyll and 59% for phosphate. Sobol, derivative-based and elasticity analyses showed control shifting from light at short lead times towards nutrients at longer ones, varying by region and season.</p>
@@ -57,6 +63,7 @@
 <p>Large parts of the ocean have never been measured: the deep sea, and almost everywhere before satellites. These projects use AI to fill in what we cannot see.</p>
 
 <h3>Seeing below the surface</h3>
+<figure class="illus"><img src="assets/illustrations/subsurface.svg" alt="Illustration: a neural network reconstructs temperature and salinity below the surface from satellite data" loading="lazy"></figure>
 <div class="plain"><strong>In plain words</strong>Satellites only see the ocean's surface, and instruments that dive below are scarce. We trained a neural network to estimate temperature and saltiness at depth from what satellites see at the top, filling in a hidden part of the ocean.</div>
 <details><summary>For scientists</summary>
 <p>A convolutional neural network reconstructs vertical temperature and salinity profiles from satellite surface fields, trained on 2005&ndash;2020 Atlantic satellite and in situ profile data (direct profiles rather than gridded products). It outperformed state-of-the-art methods and could extend to other basins.</p>
@@ -64,13 +71,16 @@
 </details>
 
 <h3>Reconstructing the North Atlantic subpolar gyre <span class="tag status">Ongoing</span></h3>
+<figure class="illus"><img src="assets/illustrations/spg.svg" alt="Illustration: the subpolar gyre record is extended from the satellite era back to 1958" loading="lazy"></figure>
 <div class="plain"><strong>In plain words</strong>South of Greenland and Iceland, a vast slow whirlpool of ocean water, the subpolar gyre, strengthens and weakens over decades. Its state affects the climate of Europe and the fish stocks of the North Atlantic. Satellites have tracked it only since 1993. I am combining satellite data, ocean models and AI to rebuild its history back to the 1950s, with an honest measure of uncertainty.</div>
 <details><summary>For scientists</summary>
 <p>Reconstruction of the subpolar gyre (SPG) index, the leading principal component of sea surface height over 30&ndash;65&deg;N, 70&ndash;0&deg;W. Satellite altimetry (CMEMS, 1993&ndash;2023) is the reference; reanalysis-forced ocean hindcasts (VIKING20X, JRA55-GO8p7) extend the record to 1958 after screening for mode stability and separation (North's rule with effective sample size). Four calibration methods, from an uncorrected PCA baseline to probabilistic deep-learning domain adaptation, produce the index with 95% prediction intervals, validated against independent hydrography (EN4, ICES IROC, HadISST). Manuscript in preparation.</p>
+<figure class="arch"><img src="assets/architectures/spg_teacher_student.png" alt="Teacher-student network for the subpolar gyre index" loading="lazy"><figcaption>Teacher&ndash;student domain adaptation: a CNN autoencoder pre-trained on satellite sea surface height (teacher) guides a student encoder on model sea surface height through alignment and regression losses, used to hindcast the SPG index.</figcaption></figure>
 </details>
 
 <h2 id="one4ocean">Side project: One4Ocean</h2>
 <span class="tag status">Early stage</span>
+<figure class="illus"><img src="assets/illustrations/one4ocean.svg" alt="Illustration: scattered ocean data sources flow into One4Ocean, which returns clean data" loading="lazy"></figure>
 <div class="plain"><strong>In plain words</strong>Ocean data is scattered across satellites, sensors and models, stored in different formats. Researchers spend a lot of time just finding and cleaning it. One4Ocean is an idea for an easy, cloud-based platform where you ask for a place, a time and a variable, such as temperature, and get clean, ready-to-use data back.</div>
 <details><summary>For scientists and developers</summary><p>The first component, OceanSynth, is planned as a unified API returning harmonised, model-ready data from sources such as Copernicus, Argo floats and gliders, following community standards (CF conventions, OGC SensorThings). The wider platform would add processing (interpolation, QA/QC), plug-in ML and mechanistic models, and deployment tools for both coders and non-coders. I welcome conversations with potential collaborators and data partners.</p></details>
 

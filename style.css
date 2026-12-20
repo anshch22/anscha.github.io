@@ -39,3 +39,10 @@ td{padding:.45rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
 td:first-child{white-space:nowrap;color:var(--muted);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.85rem;width:9rem}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;text-align:center;padding:1.4rem}
 @media (max-width:560px){html{font-size:17px}h1{font-size:1.6rem}.hero img{width:130px;height:130px}}
+figure{margin:1rem 0}
+figure.illus img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+figure.arch{background:#fff;padding:.6rem;border-radius:6px}
+figure.arch img{width:100%;height:auto;display:block}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+.card img{width:calc(100% + 2.2rem);margin:-1rem -1.1rem .7rem;height:auto;display:block;border-radius:8px 8px 0 0;border-bottom:1px solid var(--line)}
+.card{overflow:hidden}
