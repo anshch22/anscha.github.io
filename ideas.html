@@ -57,20 +57,21 @@
 </ul>
 </details>
 
-<h2 id="equation-discovery">Discovering ocean equations from data</h2>
+<h2 id="equation-discovery">Discovering the equations of ocean carbon export</h2>
 <span class="tag status">Future research idea</span>
-<figure class="illus"><img src="assets/illustrations/equations.svg" alt="Illustration: observations, ocean models and AI emulators feed an equation discovery step that returns a readable formula" loading="lazy"></figure>
-<div class="plain"><strong>The problem</strong>AI models can predict the ocean well, but their knowledge is locked inside millions of numbers that no one can read. Traditional ocean models use equations we can read, but some of their relationships, such as how fast plankton grow under different conditions, are simplified guesses that may not match what the ocean really does.</div>
-<div class="plain"><strong>The idea</strong>Let the data write the equations. By searching through observations, and through the outputs of several ocean models and AI emulators together, we can find the simplest mathematical formulas that describe how one part of the ocean depends on another. The result is a relationship that scientists can read, test against physics and use in their own models.</div>
+<figure class="illus"><img src="assets/illustrations/equations.svg" alt="Illustration: observations, ocean models and a carbon export emulator feed an equation discovery step that returns a readable formula for carbon export" loading="lazy"></figure>
+<div class="plain"><strong>The problem</strong>Every year, plankton carry billions of tonnes of carbon from the sunlit surface into the deep ocean, where it can stay locked away for centuries. How much sinks, and how deep it gets, depends on many things: how productive the surface is, the temperature, the types of plankton and how quickly sinking particles are eaten or broken down. Climate models describe this with simplified formulas, and they disagree widely on how much carbon the ocean exports. AI emulators can predict carbon export well, but no one can read the rules they have learned.</div>
+<div class="plain"><strong>The idea</strong>Let the data write the equations of carbon export. By searching observations, several ocean models and my carbon export emulators together, I aim to find simple formulas that describe how carbon export depends on the conditions around it. The result is a readable relationship that scientists can test, compare with existing theory and use to improve climate models.</div>
 <details><summary>For scientists</summary>
-<p>The approach would combine equation-discovery methods such as symbolic regression and sparse regression (in the spirit of SINDy and PySR) with the tools I already use:</p>
+<p>The approach would combine equation-discovery methods such as symbolic and sparse regression (in the spirit of SINDy and PySR) with the tools I already use:</p>
 <ul>
-<li><strong>Learning from many sources at once.</strong> Fit candidate equations jointly to satellite and in situ observations and to an ensemble of mechanistic models, so that a relationship has to hold across all of them, not just one model's assumptions.</li>
-<li><strong>From black box to formula.</strong> Train a neural emulator first, then distil what it has learned into compact equations, using explainable AI (SHAP, Sobol) to pick the variables that matter.</li>
-<li><strong>Physics as a guide.</strong> Restrict the search to forms that respect units, conservation laws and known limits, which links this idea to physics-informed AI.</li>
+<li><strong>Many sources at once.</strong> Fit candidate equations jointly to observations (for example sediment traps, biogeochemical Argo floats and thorium-based export estimates) and to an ensemble of biogeochemical models, so that a relationship has to hold across all of them, not just within one model's assumptions.</li>
+<li><strong>From emulator to formula.</strong> Use the graph neural network and Transformer emulators of carbon export from my current work as fast, smooth stand-ins for the models, then distil what they have learned into compact equations. SHAP and Sobol analyses select the drivers that matter, such as primary production, temperature, mixed-layer depth and community structure.</li>
+<li><strong>Testing established theory.</strong> Check whether familiar empirical forms, such as the power-law decline of particle flux with depth (the Martin curve), re-emerge from the data, and learn how their parameters change with region, season and climate.</li>
+<li><strong>Physics as a guide.</strong> Restrict the search to forms that respect units, mass conservation and known limits, linking this idea to physics-informed AI.</li>
 <li><strong>Honest uncertainty.</strong> Report a family of plausible equations with confidence in each term, rather than a single answer.</li>
 </ul>
-<p>Possible first targets include phytoplankton growth as a function of light, nutrients and temperature, the drivers of carbon export, and the conditions that trigger marine heat waves.</p>
+<p>The discovered equations could feed directly into fish models such as FEISTY and into Earth system models, giving faster and more transparent estimates of how much carbon, and food, the ocean can support in a changing climate.</p>
 </details>
 
 <h2>More ideas coming</h2>
