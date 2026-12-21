@@ -57,6 +57,22 @@
 </ul>
 </details>
 
+<h2 id="equation-discovery">Discovering ocean equations from data</h2>
+<span class="tag status">Future research idea</span>
+<figure class="illus"><img src="assets/illustrations/equations.svg" alt="Illustration: observations, ocean models and AI emulators feed an equation discovery step that returns a readable formula" loading="lazy"></figure>
+<div class="plain"><strong>The problem</strong>AI models can predict the ocean well, but their knowledge is locked inside millions of numbers that no one can read. Traditional ocean models use equations we can read, but some of their relationships, such as how fast plankton grow under different conditions, are simplified guesses that may not match what the ocean really does.</div>
+<div class="plain"><strong>The idea</strong>Let the data write the equations. By searching through observations, and through the outputs of several ocean models and AI emulators together, we can find the simplest mathematical formulas that describe how one part of the ocean depends on another. The result is a relationship that scientists can read, test against physics and use in their own models.</div>
+<details><summary>For scientists</summary>
+<p>The approach would combine equation-discovery methods such as symbolic regression and sparse regression (in the spirit of SINDy and PySR) with the tools I already use:</p>
+<ul>
+<li><strong>Learning from many sources at once.</strong> Fit candidate equations jointly to satellite and in situ observations and to an ensemble of mechanistic models, so that a relationship has to hold across all of them, not just one model's assumptions.</li>
+<li><strong>From black box to formula.</strong> Train a neural emulator first, then distil what it has learned into compact equations, using explainable AI (SHAP, Sobol) to pick the variables that matter.</li>
+<li><strong>Physics as a guide.</strong> Restrict the search to forms that respect units, conservation laws and known limits, which links this idea to physics-informed AI.</li>
+<li><strong>Honest uncertainty.</strong> Report a family of plausible equations with confidence in each term, rather than a single answer.</li>
+</ul>
+<p>Possible first targets include phytoplankton growth as a function of light, nutrients and temperature, the drivers of carbon export, and the conditions that trigger marine heat waves.</p>
+</details>
+
 <h2>More ideas coming</h2>
 <p>This page grows as new ideas take shape. Get in touch if you would like to explore one together.</p>
 
