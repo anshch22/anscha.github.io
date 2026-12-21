@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site"><div class="bar"><a class="brand" href="index.html">Anshul Chauhan, PhD</a><nav><a href="index.html">Home</a><a href="research.html" aria-current="page">Research topics</a><a href="publications.html">Publications</a><a href="cv.html">CV</a></nav></div></header>
+<header class="site"><div class="bar"><a class="brand" href="index.html">Anshul Chauhan, PhD</a><nav><a href="index.html">Home</a><a href="research.html" aria-current="page">Research topics</a><a href="publications.html">Publications</a><a href="ideas.html">Ideas</a><a href="cv.html">CV</a></nav></div></header>
 <main>
 
 <h1>Research topics</h1>
 <p class="lead">My research asks a simple question: what controls life at the base of the ocean food web, and how will it change? It falls into three topics. Each project starts with a plain summary; open the &ldquo;For scientists&rdquo; panels for methods and detail. Projects marked <span class="tag status">Ongoing</span> describe work in progress; results will be shared once published.</p>
-<p class="meta">Jump to: <a href="#phytoplankton">Phytoplankton</a> &middot; <a href="#emulators">Emulators</a> &middot; <a href="#reconstruction">Reconstruction</a> &middot; <a href="#one4ocean">Side project</a></p>
+<p class="meta">Jump to: <a href="#phytoplankton">Phytoplankton</a> &middot; <a href="#emulators">Emulators</a> &middot; <a href="#reconstruction">Reconstruction</a></p>
 
 <h2 id="phytoplankton">1. Phytoplankton</h2>
 <p>Phytoplankton are microscopic ocean plants. They produce about half of the oxygen we breathe and feed almost all sea life. These projects ask how they respond to heat, to the physics of the ocean and to a changing climate.</p>
@@ -77,12 +77,6 @@
 <p>Reconstruction of the subpolar gyre (SPG) index, the leading principal component of sea surface height over 30&ndash;65&deg;N, 70&ndash;0&deg;W. Satellite altimetry (CMEMS, 1993&ndash;2023) is the reference; reanalysis-forced ocean hindcasts (VIKING20X, JRA55-GO8p7) extend the record to 1958 after screening for mode stability and separation (North's rule with effective sample size). Four calibration methods, from an uncorrected PCA baseline to probabilistic deep-learning domain adaptation, produce the index with 95% prediction intervals, validated against independent hydrography (EN4, ICES IROC, HadISST). Manuscript in preparation.</p>
 <figure class="arch"><img src="assets/architectures/spg_teacher_student.png" alt="Teacher-student network for the subpolar gyre index" loading="lazy"><figcaption>Teacher&ndash;student domain adaptation: a CNN autoencoder pre-trained on satellite sea surface height (teacher) guides a student encoder on model sea surface height through alignment and regression losses, used to hindcast the SPG index.</figcaption></figure>
 </details>
-
-<h2 id="one4ocean">Side project: One4Ocean</h2>
-<span class="tag status">Early stage</span>
-<figure class="illus"><img src="assets/illustrations/one4ocean.svg" alt="Illustration: scattered ocean data sources flow into One4Ocean, which returns clean data" loading="lazy"></figure>
-<div class="plain"><strong>In plain words</strong>Ocean data is scattered across satellites, sensors and models, stored in different formats. Researchers spend a lot of time just finding and cleaning it. One4Ocean is an idea for an easy, cloud-based platform where you ask for a place, a time and a variable, such as temperature, and get clean, ready-to-use data back.</div>
-<details><summary>For scientists and developers</summary><p>The first component, OceanSynth, is planned as a unified API returning harmonised, model-ready data from sources such as Copernicus, Argo floats and gliders, following community standards (CF conventions, OGC SensorThings). The wider platform would add processing (interpolation, QA/QC), plug-in ML and mechanistic models, and deployment tools for both coders and non-coders. I welcome conversations with potential collaborators and data partners.</p></details>
 
 
 </main>
